@@ -1,0 +1,93 @@
+🐳 Docker Cheat Sheet for MERN Developers
+
+🧠 REAL MERN WORKFLOW (DAILY)
+
+docker compose up -d
+docker logs -f backend
+docker exec -it backend bash
+docker compose down
+
+🎯 MINIMAL SET TO MASTER (BOOKMARK THIS)
+
+docker ps
+docker logs -f
+docker exec -it
+docker compose up -d
+docker compose down
+docker compose up --build
+
+🧱 CORE CONTAINER COMMANDS
+
+docker ps              # running containers
+docker ps -a           # all containers
+docker start <container>
+docker stop <container>
+docker restart <container>
+docker rm <container>
+docker rm -f <container>
+
+📦 IMAGE COMMANDS
+
+docker images
+docker build -t app-name .
+docker rmi <image_id>
+docker rmi -f <image_id>
+docker image prune
+
+🧩 DOCKER COMPOSE (🔥 MOST IMPORTANT)
+
+docker compose up
+docker compose up -d
+docker compose down
+docker compose up --build
+docker compose logs
+docker compose logs -f
+docker compose build backend
+docker compose up -d backend
+docker compose --env-file .env up
+
+⚙️ MERN DEV – LIVE RELOAD (NODE)
+
+docker-compose.yml:
+
+services:
+  backend:
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+Node setup:
+
+npm install nodemon --save-dev
+nodemon index.js
+
+🧠 DEBUGGING & INSPECTION
+
+docker logs <container>
+docker logs -f <container>
+docker exec -it <container> bash
+docker inspect <container>
+
+📊 MONITORING (PRO COMMANDS 😎)
+
+docker stats           # CPU / RAM usage
+docker top <container> # running processes
+docker diff <container>
+
+🌐 NETWORKING (VERY IMPORTANT)
+
+docker network ls
+docker network inspect <network>
+
+💾 VOLUMES (DATABASE SAFETY)
+
+docker volume ls
+docker volume inspect <volume>
+docker volume prune
+
+🚿 CLEANUP COMMANDS (USE CAREFULLY)
+
+docker container prune
+docker image prune
+docker system prune
+docker system prune -a --volumes
